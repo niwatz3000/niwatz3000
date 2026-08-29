@@ -1,0 +1,7 @@
+steps:
+  - name: 'maven:3.9-eclipse-temurin-17'
+    entrypoint: 'mvn'
+    args: ['clean', 'package', '-f', '04_SourceCode/backend/pom.xml']
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args: ['functions', 'deploy', 'coins-notifier', '--runtime=python310', '--trigger-http', '--source=04_SourceCode/functions', '--allow-unauthenticated']
